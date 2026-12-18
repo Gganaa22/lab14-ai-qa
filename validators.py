@@ -20,10 +20,25 @@ AI-гаар тест бичүүлээд аль нь буруугаа олох н
 
 
 def is_valid_email(email):
-    if "@" not in email:
+    # @ тэмдэг яг нэг байх ёстой
+    if email.count("@") != 1:
         return False
-    if email.endswith("@test.com"):
+
+    # И-мэйлийг хоёр хэсэгт салгах
+    local, domain = email.split("@")
+
+    # @ тэмдгийн өмнөх хэсэг хоосон байж болохгүй
+    if local == "":
         return False
+
+    # Домэйнд цэг байх ёстой
+    if "." not in domain:
+        return False
+
+    # test.com домэйныг хориглох
+    if domain == "test.com":
+        return False
+
     return True
 
 
