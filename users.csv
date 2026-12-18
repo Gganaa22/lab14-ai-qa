@@ -1,0 +1,21 @@
+name,email,age,country,role
+Батболд,batbold01@example.com,24,Mongolia,Admin
+Саруул,saruul02@example.com,21,Mongolia,User
+Тэмүүлэн,temuulen03@example.com,28,Mongolia,Editor
+Номин,nomin04@example.com,19,Mongolia,User
+Энхжин,enkhjin05@example.com,32,Mongolia,Admin
+Билгүүн,bilguun06@example.com,26,Mongolia,Editor
+Ану,anu07@example.com,23,Mongolia,User
+Мөнхжин,munkhjin08@example.com,35,Mongolia,User
+Хулан,khulan09@example.com,29,Mongolia,Editor
+Дөлгөөн,dulguun10@example.com,22,Mongolia,User
+Oliver,oliver11@example.com,31,Australia,Admin
+Emily,emily12@example.com,25,Canada,User
+Lucas,lucas13@example.com,27,France,Editor
+Sophia,sophia14@example.com,34,Germany,User
+Haruto,haruto15@example.com,20,Japan,User
+Minjun,minjun16@example.com,30,South Korea,Editor
+Isabella,isabella17@example.com,38,Italy,Admin
+Daniel,daniel18@example.com,42,USA,User
+Emma,emma19@example.com,18,UK,Editor
+Alexander,alexander20@example.com,45,Sweden,User
