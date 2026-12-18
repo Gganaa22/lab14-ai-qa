@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/f.csa313/lab14/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/f.csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 38 items
+
+tests_ai/test_validators.py::test_valid_email[user@example.com] PASSED   [  2%]
+tests_ai/test_validators.py::test_valid_email[student@school.edu] PASSED [  5%]
+tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [  7%]
+tests_ai/test_validators.py::test_valid_email[admin@company.org] PASSED  [ 10%]
+tests_ai/test_validators.py::test_invalid_email[] PASSED                 [ 13%]
+tests_ai/test_validators.py::test_invalid_email[username] PASSED         [ 15%]
+tests_ai/test_validators.py::test_invalid_email[a@b@c.com] PASSED        [ 18%]
+tests_ai/test_validators.py::test_invalid_email[user@gmail] PASSED       [ 21%]
+tests_ai/test_validators.py::test_invalid_email[@gmail.com] PASSED       [ 23%]
+tests_ai/test_validators.py::test_invalid_email[user@test.com] PASSED    [ 26%]
+tests_ai/test_validators.py::test_weak_password[] PASSED                 [ 28%]
+tests_ai/test_validators.py::test_weak_password[abc] PASSED              [ 31%]
+tests_ai/test_validators.py::test_weak_password[1234567] PASSED          [ 34%]
+tests_ai/test_validators.py::test_weak_password[abcdef1] PASSED          [ 36%]
+tests_ai/test_validators.py::test_medium_password[abcdefgh] PASSED       [ 39%]
+tests_ai/test_validators.py::test_medium_password[12345678] PASSED       [ 42%]
+tests_ai/test_validators.py::test_medium_password[!!!!!!!!] PASSED       [ 44%]
+tests_ai/test_validators.py::test_medium_password[abcdefghij] PASSED     [ 47%]
+tests_ai/test_validators.py::test_strong_password[abcdefg1] PASSED       [ 50%]
+tests_ai/test_validators.py::test_strong_password[1234567a] PASSED       [ 52%]
+tests_ai/test_validators.py::test_strong_password[Password123] PASSED    [ 55%]
+tests_ai/test_validators.py::test_strong_password[Hello123!] PASSED      [ 57%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 60%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 63%]
+test_check_staff.py::test_id_collision PASSED                            [ 65%]
+test_check_staff.py::test_same_owner_changed_room PASSED                 [ 68%]
+test_check_staff.py::test_missing_fields PASSED                          [ 71%]
+test_check_staff.py::test_optional_blank PASSED                          [ 73%]
+test_check_staff.py::test_invalid_formats PASSED                         [ 76%]
+test_check_staff.py::test_valid_formats PASSED                           [ 78%]
+test_check_staff.py::test_wrong_spelling PASSED                          [ 81%]
+test_check_staff.py::test_clean_spelling PASSED                          [ 84%]
+test_check_staff.py::test_wrong_unit PASSED                              [ 86%]
+test_check_staff.py::test_matching_unit PASSED                           [ 89%]
+test_check_staff.py::test_old_record PASSED                              [ 92%]
+test_check_staff.py::test_exactly_two_years PASSED                       [ 94%]
+test_check_staff.py::test_invalid_date_counted_once PASSED               [ 97%]
+test_check_staff.py::test_unique_combination PASSED                      [100%]
+
+============================== 38 passed in 0.65s ==============================
