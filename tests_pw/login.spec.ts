@@ -18,8 +18,8 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
 // TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
 
 // AI-ийн санал болгосон Self-healing локатор
-test(`Self-healing локатор — ${DEMO}`, async ({ page }) => {
-  await page.goto(pageUrl(DEMO));
+test('Self-healing локатор — demo-v2.html', async ({ page }) => {
+  await page.goto(pageUrl('demo-v2.html'));
 
   const loginButton = page.locator(
     'form.auth-form button[type="submit"]'
