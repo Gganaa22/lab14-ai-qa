@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/f.csa313/lab14/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/f.csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 21 items
+
+tests_ai_code_only/test_code_only.py::test_is_valid_email_valid[user@example.com] PASSED [  4%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_valid[admin@company.org] PASSED [  9%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_valid[a@b] PASSED [ 14%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_valid[@] PASSED [ 19%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_invalid[] PASSED [ 23%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_invalid[plainaddress] PASSED [ 28%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_invalid[user@test.com] PASSED [ 33%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_invalid[@test.com] PASSED [ 38%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_invalid[user@sub.test.com] FAILED [ 42%]
+tests_ai_code_only/test_code_only.py::test_is_valid_email_case_sensitivity_boundary PASSED [ 47%]
+tests_ai_code_only/test_code_only.py::test_password_strength_weak[] PASSED [ 52%]
+tests_ai_code_only/test_code_only.py::test_password_strength_weak[a1b2c3d] PASSED [ 57%]
+tests_ai_code_only/test_code_only.py::test_password_strength_weak[1234567] PASSED [ 61%]
+tests_ai_code_only/test_code_only.py::test_password_strength_weak[abcdefg] PASSED [ 66%]
+tests_ai_code_only/test_code_only.py::test_password_strength_medium[abcdefgh] PASSED [ 71%]
+tests_ai_code_only/test_code_only.py::test_password_strength_medium[12345678] PASSED [ 76%]
+tests_ai_code_only/test_code_only.py::test_password_strength_medium[!@#$%^&*] PASSED [ 80%]
+tests_ai_code_only/test_code_only.py::test_password_strength_medium[!!!!!!!!!!] PASSED [ 85%]
+tests_ai_code_only/test_code_only.py::test_password_strength_strong[abcdefg1] PASSED [ 90%]
+tests_ai_code_only/test_code_only.py::test_password_strength_strong[1234567a] PASSED [ 95%]
+tests_ai_code_only/test_code_only.py::test_password_strength_strong[Secret123!] PASSED [100%]
+
+=================================== FAILURES ===================================
+________________ test_is_valid_email_invalid[user@sub.test.com] ________________
+
+email = 'user@sub.test.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "",  # Boundary: empty string, no '@'
+            "plainaddress",  # Negative: missing '@'
+            "user@test.com",  # Negative: blocked domain
+            "@test.com",  # Boundary: ends with '@test.com'
+            "user@sub.test.com",  # Boundary: ends with '@test.com'
+        ],
+    )
+    def test_is_valid_email_invalid(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@sub.test.com')
+
+tests_ai_code_only/test_code_only.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_code_only.py::test_is_valid_email_invalid[user@sub.test.com]
+========================= 1 failed, 20 passed in 1.86s =========================
