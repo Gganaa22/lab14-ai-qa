@@ -102,6 +102,8 @@ password_strength(pw):
 'strong' — урт >= 8, дор хаяж нэг тоо БА нэг үсэгтэй
 """
 
+```python
+
 def is_valid_email(email):
     if "@" not in email:
         return False
@@ -119,8 +121,9 @@ def password_strength(pw):
         return "strong"
     return "medium"
 
+```
 
-    ### AI-ийн хариулт
+### AI-ийн хариулт
 
 ChatGPT нийт 22 тест үүсгэсэн.
 
