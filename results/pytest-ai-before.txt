@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/f.csa313/lab14/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/f.csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests_ai/test_validators.py::test_valid_email[user@example.com] PASSED   [  4%]
+tests_ai/test_validators.py::test_valid_email[student@school.edu] PASSED [  9%]
+tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [ 13%]
+tests_ai/test_validators.py::test_valid_email[admin@company.org] PASSED  [ 18%]
+tests_ai/test_validators.py::test_invalid_email[] PASSED                 [ 22%]
+tests_ai/test_validators.py::test_invalid_email[username] PASSED         [ 27%]
+tests_ai/test_validators.py::test_invalid_email[a@b@c.com] FAILED        [ 31%]
+tests_ai/test_validators.py::test_invalid_email[user@gmail] FAILED       [ 36%]
+tests_ai/test_validators.py::test_invalid_email[@gmail.com] FAILED       [ 40%]
+tests_ai/test_validators.py::test_invalid_email[user@test.com] PASSED    [ 45%]
+tests_ai/test_validators.py::test_weak_password[] PASSED                 [ 50%]
+tests_ai/test_validators.py::test_weak_password[abc] PASSED              [ 54%]
+tests_ai/test_validators.py::test_weak_password[1234567] PASSED          [ 59%]
+tests_ai/test_validators.py::test_weak_password[abcdef1] PASSED          [ 63%]
+tests_ai/test_validators.py::test_medium_password[abcdefgh] PASSED       [ 68%]
+tests_ai/test_validators.py::test_medium_password[12345678] PASSED       [ 72%]
+tests_ai/test_validators.py::test_medium_password[!!!!!!!!] PASSED       [ 77%]
+tests_ai/test_validators.py::test_medium_password[abcdefghij] PASSED     [ 81%]
+tests_ai/test_validators.py::test_strong_password[abcdefg1] PASSED       [ 86%]
+tests_ai/test_validators.py::test_strong_password[1234567a] PASSED       [ 90%]
+tests_ai/test_validators.py::test_strong_password[Password123] PASSED    [ 95%]
+tests_ai/test_validators.py::test_strong_password[Hello123!] PASSED      [100%]
+
+=================================== FAILURES ===================================
+________________________ test_invalid_email[a@b@c.com] _________________________
+
+email = 'a@b@c.com'
+
+    @pytest.mark.parametrize("email", [
+        "",                 # Хоосон утга
+        "username",         # @ байхгүй
+        "a@b@c.com",        # Хоёр @ тэмдэгтэй
+        "user@gmail",       # Домэйнд цэг байхгүй
+        "@gmail.com",       # @-ийн өмнөх хэсэг хоосон
+        "user@test.com",    # Хориглосон домэйн
+    ])
+    def test_invalid_email(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.com')
+
+tests_ai/test_validators.py:26: AssertionError
+________________________ test_invalid_email[user@gmail] ________________________
+
+email = 'user@gmail'
+
+    @pytest.mark.parametrize("email", [
+        "",                 # Хоосон утга
+        "username",         # @ байхгүй
+        "a@b@c.com",        # Хоёр @ тэмдэгтэй
+        "user@gmail",       # Домэйнд цэг байхгүй
+        "@gmail.com",       # @-ийн өмнөх хэсэг хоосон
+        "user@test.com",    # Хориглосон домэйн
+    ])
+    def test_invalid_email(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@gmail')
+
+tests_ai/test_validators.py:26: AssertionError
+________________________ test_invalid_email[@gmail.com] ________________________
+
+email = '@gmail.com'
+
+    @pytest.mark.parametrize("email", [
+        "",                 # Хоосон утга
+        "username",         # @ байхгүй
+        "a@b@c.com",        # Хоёр @ тэмдэгтэй
+        "user@gmail",       # Домэйнд цэг байхгүй
+        "@gmail.com",       # @-ийн өмнөх хэсэг хоосон
+        "user@test.com",    # Хориглосон домэйн
+    ])
+    def test_invalid_email(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@gmail.com')
+
+tests_ai/test_validators.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_invalid_email[a@b@c.com] - Assertion...
+FAILED tests_ai/test_validators.py::test_invalid_email[user@gmail] - Assertio...
+FAILED tests_ai/test_validators.py::test_invalid_email[@gmail.com] - Assertio...
+========================= 3 failed, 19 passed in 1.91s =========================
